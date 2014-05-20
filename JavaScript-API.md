@@ -34,29 +34,43 @@ frontendPerformanceData.setCustom('customKey', 'custom value');
 frontendPerformanceData.getCustom('customKey');
 ```
 
-### Duration from the page load event to a specific event
+### Duration from the time the page response completed to a specific event
 ```js
 // mark a spot in time as significant
 frontendPerformanceData.mark('foo');
 
+// set a variable to the 'responseEnd' Navigation Timing mark if the browser supports it,
+// otherwise use the 'pageStart' mark we manually set in the <head>
+var pageStart = Performance.getTimingMark('responseEnd') || Performance.getMark('pageStart', 'DOM');
+
+// console.log the difference between that significant event and responseEnd||pageStart
+console.log("Page Start to foo delta:", frontendPerformanceData.getMark('foo', 'DOM') -
+pageStart);
+```
+
+### Duration from the page load event to a specific event
+```js
+// mark a spot in time as significant
+frontendPerformanceData.mark('bar');
+
 // console.log the difference between that significant event and when the loadEventEnd event fired
-console.log("loadEventEnd to foo delta:", frontendPerformanceData.getMark('foo') -
+console.log("loadEventEnd to foo delta:", frontendPerformanceData.getMark('bar') -
 frontendPerformanceData.getTimingMark('loadEventEnd', 'HighRes'));
 ```
 
 ### Duration of a specific event
 ```js
 // mark the start of some significant process
-frontendPerformanceData.eventStart('bar');
+frontendPerformanceData.eventStart('baz');
 // mark the end of some significant process
-frontendPerformanceData.eventEnd('bar');
+frontendPerformanceData.eventEnd('baz');
 // get the duration of that significant process
-frontendPerformanceData.eventDuration('bar');
+frontendPerformanceData.eventDuration('baz');
 ```
 
 ### Clear the specific event data
 ```js
-frontendPerformanceData.resetEvent('bar');
+frontendPerformanceData.resetEvent('baz');
 ```
 
 ### Duration of a specific event (e.g. AJAX call using [Backbone fetch](http://backbonejs.org/#Collection-fetch)) with additional options
