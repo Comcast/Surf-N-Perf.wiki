@@ -34,7 +34,19 @@ frontendPerformanceData.setCustom('customKey', 'custom value');
 frontendPerformanceData.getCustom('customKey');
 ```
 
+### Duration from the 'pageStart' mark to a specific event
+The 'pageStart' mark is set as both a DOMHighResTimeStamp mark and a DOMTimeStamp mark in the `<head>`. This mark is set between the 'domLoading' and 'domInteractive' attributes of the PerformanceTiming interface. You may want to use this mark if you want to calculate a HighRes duration from the time the HTML Document first starts loading instead of the 'navigationStart' attribute (which is the starting point for a DOMHighResTimeStamp). This code will also work with browsers that do not support High Resolution Time (it just falls back to the DOMTimeStamp mark).
+```js
+// mark a spot in time as significant
+frontendPerformanceData.mark('foo');
+
+// console.log the difference between that significant event and the pageStart mark
+console.log("Page Start to foo delta:", frontendPerformanceData.getMark('foo', 'highRes') -
+Performance.getMark('pageStart', 'highRes'));
+```
+
 ### Duration from the time the page response completed to a specific event
+This is similar to the "Duration from the 'pageStart' mark to a specific event" above, but in this case, it uses the exact 'responseEnd' attribute of the PerformanceTiming interface for the browsers that support it (unsupported browsers fall back to the 'pageStart' mark). However, since it does not use DOMHighResTimeStamp marks, you don't get the benefits High Resolution Time provides.
 ```js
 // mark a spot in time as significant
 frontendPerformanceData.mark('foo');
