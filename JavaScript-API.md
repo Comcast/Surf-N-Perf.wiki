@@ -1,7 +1,7 @@
 # JavaScript API
 
 ## Introduction
-This micro-library allows you to gather performance timing data for your webapps and websites by exposing an easy to use API leveraging [Navigation Timing](http://www.w3.org/TR/navigation-timing/) and [High Resolution Time](http://www.w3.org/TR/hr-time/) for the browsers that support them. The intended use is to gather the data using the API and then log it to your server for later analysis. Since the actual logging is most likely application-specific, it is not part of this library. However, since [Underscore](http://underscorejs.org/) is a dependency, you can easily [extend](http://underscorejs.org/#extend) this library to add on your own method, including those for logging.
+This micro-library allows you to gather performance timing data for your webapps and websites by exposing an easy to use API leveraging [Navigation Timing](http://www.w3.org/TR/navigation-timing/), [High Resolution Time](http://www.w3.org/TR/hr-time/) and [User Timing](http://www.w3.org/TR/user-timing/) for the browsers that support them. The intended use is to gather the data using the API and then log it to your server for later analysis. Since the actual logging is most likely application-specific, it is not part of this library. However, since [Underscore](http://underscorejs.org/) is a dependency, you can easily [extend](http://underscorejs.org/#extend) this library to add on your own functions, including those for logging.
 
 ## Usage through sample code
 
@@ -35,39 +35,32 @@ surfnperf.getCustom('customKey');
 ```
 
 ### Duration from the 'pageStart' mark to a specific event
-The 'pageStart' mark is set as both a DOMHighResTimeStamp mark and a DOMTimeStamp mark in the `<head>`. This mark is set between the 'domLoading' and 'domInteractive' attributes of the PerformanceTiming interface. You may want to use this mark if you want to calculate a HighRes duration from the time the HTML Document first starts loading instead of the 'navigationStart' attribute (which is the starting point for a DOMHighResTimeStamp). This code will also work with browsers that do not support High Resolution Time (it just falls back to the DOMTimeStamp mark).
+The 'pageStart' mark is set as User Timing mark, a DOMHighResTimeStamp mark, and a DOMTimeStamp mark in the `<head>`. This mark is set between the 'domLoading' and 'domInteractive' attributes of the PerformanceTiming interface. You may want to use this mark if you want to calculate a duration from the time the HTML Document first starts loading and have that starting point be the same across all browsers regardless of their supported features.
 ```js
 // mark a spot in time as significant
 surfnperf.mark('foo');
 
 // console.log the difference between that significant event and the pageStart mark
-console.log("Page Start to foo delta:", surfnperf.getMark('foo', 'highRes') -
-Performance.getMark('pageStart', 'highRes'));
+console.log("Page Start to foo duration:", surfnperf.duration('pageStart', 'foo'));
 ```
 
 ### Duration from the time the page response completed to a specific event
-This is similar to the "Duration from the 'pageStart' mark to a specific event" above, but in this case, it uses the exact 'responseEnd' attribute of the PerformanceTiming interface for the browsers that support it (unsupported browsers fall back to the 'pageStart' mark). However, since it does not use DOMHighResTimeStamp marks, you don't get the benefits High Resolution Time provides.
+This is similar to the "Duration from the 'pageStart' mark to a specific event" above, but in this case, it uses the exact 'responseEnd' attribute of Navigation Timing for the browsers that support it. Unsupported browsers fall back to the 'pageStart' mark for all Navigation Timing properties between 'navigationStart' and 'domLoading'.
 ```js
 // mark a spot in time as significant
 surfnperf.mark('foo');
 
-// set a variable to the 'responseEnd' Navigation Timing mark if the browser supports it,
-// otherwise use the 'pageStart' mark we manually set in the <head>
-var pageStart = Performance.getTimingMark('responseEnd') || Performance.getMark('pageStart', 'DOM');
-
-// console.log the difference between that significant event and responseEnd||pageStart
-console.log("Page Start to foo delta:", surfnperf.getMark('foo', 'DOM') -
-pageStart);
+console.log("responseEnd to foo duration:", surfnperf.duration('responseEnd','foo'));
 ```
 
 ### Duration from the page load event to a specific event
+Note that for browsers that do not support Navigation Timing, 'loadEventEnd' is used for all Navigation Timing properties between ''domInteractive' and 'loadEventEnd'.
 ```js
 // mark a spot in time as significant
 surfnperf.mark('bar');
 
 // console.log the difference between that significant event and when the loadEventEnd event fired
-console.log("loadEventEnd to foo delta:", surfnperf.getMark('bar') -
-surfnperf.getTimingMark('loadEventEnd', 'HighRes'));
+console.log("loadEventEnd to bar duration:", surfnperf.duration('loadEventEnd','bar'));
 ```
 
 ### Duration of a specific event
@@ -80,12 +73,19 @@ surfnperf.eventEnd('baz');
 surfnperf.eventDuration('baz');
 ```
 
+### Sub-millisecond durations
+For browsers that support High Resolution Time, you can retrieve durations with sub-millisecond accuracy by passing a 'decimalPlaces' option
+```js
+surfnperf.duration('loadEventEnd','bar',{decimalPlaces:5});
+surfnperf.eventDuration('baz',{decimalPlaces:10});
+```
+
 ### Clear the specific event data
 ```js
 surfnperf.resetEvent('baz');
 ```
 
-### Duration of a specific event (e.g. AJAX call using [Backbone fetch](http://backbonejs.org/#Collection-fetch)) with additional options
+### Duration of a specific event (e.g. AJAX call using [Backbone fetch](http://backbonejs.org/#Collection-fetch)) with additional data
 ```js
 var collection = new Backbone.Collection;
 collection.url = '/get-data/';
