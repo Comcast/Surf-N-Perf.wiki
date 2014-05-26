@@ -40,8 +40,8 @@ The 'pageStart' mark is set as User Timing mark, a DOMHighResTimeStamp mark, and
 // mark a spot in time as significant
 surfnperf.mark('foo');
 
-// console.log the difference between that significant event and the pageStart mark
-console.log("Page Start to foo duration:", surfnperf.duration('pageStart', 'foo'));
+// return the difference between that significant event and the pageStart mark
+surfnperf.duration('pageStart', 'foo');
 ```
 
 ### Duration from the time the page response completed to a specific event
@@ -50,7 +50,8 @@ This is similar to the "Duration from the 'pageStart' mark to a specific event" 
 // mark a spot in time as significant
 surfnperf.mark('foo');
 
-console.log("responseEnd to foo duration:", surfnperf.duration('responseEnd','foo'));
+// return the difference between that significant event and responseEnd/pageStart
+surfnperf.duration('responseEnd','foo');
 ```
 
 ### Duration from the page load event to a specific event
@@ -59,8 +60,8 @@ Note that for browsers that do not support Navigation Timing, 'loadEventEnd' is 
 // mark a spot in time as significant
 surfnperf.mark('bar');
 
-// console.log the difference between that significant event and when the loadEventEnd event fired
-console.log("loadEventEnd to bar duration:", surfnperf.duration('loadEventEnd','bar'));
+// return the difference between that significant event and when the loadEventEnd event fired
+surfnperf.duration('loadEventEnd','bar');
 ```
 
 ### Duration of a specific event
