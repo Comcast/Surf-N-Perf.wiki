@@ -1,7 +1,7 @@
 # JavaScript API
 
 ## Introduction
-This micro-library allows you to gather performance timing data for your webapps and websites by exposing an easy to use API leveraging [Navigation Timing](http://www.w3.org/TR/navigation-timing/), [High Resolution Time](http://www.w3.org/TR/hr-time/) and [User Timing](http://www.w3.org/TR/user-timing/) for the browsers that support them. The intended use is to gather the data using the API and then log it to your server for later analysis. Since the actual logging is most likely application-specific, it is not part of this library. However, since [Underscore](http://underscorejs.org/) is a dependency, you can easily [extend](http://underscorejs.org/#extend) this library to add on your own functions, including those for logging.
+This micro-library allows you to gather performance timing data for your webapps and websites by exposing an easy to use API leveraging [Navigation Timing](http://www.w3.org/TR/navigation-timing/), [High Resolution Time](http://www.w3.org/TR/hr-time/) and [User Timing](http://www.w3.org/TR/user-timing/) for the browsers that support them. The intended use is to gather the data using the API and then log it to your server for later analysis. Since the actual logging is most likely application-specific, it is not part of this library. However, using something like [Underscore](http://underscorejs.org/)'s [extend](http://underscorejs.org/#extend) function, you can easily add on your own functions, including those for logging.
 
 ## Usage through sample code
 
