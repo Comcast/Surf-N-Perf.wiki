@@ -109,3 +109,12 @@ surfnperf.eventDuration('getData', {decimalPlaces:2}); // duration of AJAX call,
 surfnperf.getEventData('getData', 'status'); // status of AJAX call
 surfnperf.getEventData('getData', 'items'); // number of items returned
 ```
+
+### Time To First Paint
+Note, these require at least v1.2.0. Both of these functions accept an optional `options` argument that will return values with sub-millisecond accuracy by passing a 'decimalPlaces' option if the browser supports High Resolution Time.
+```js
+surfnperf.getFirstPaint(); // Time To First Paint as reported by the browser (available in Chrome & IE>=9)
+surfnperf.getFirstPaint({decimalPlaces:2});  // accurate to 2 decimal places
+surfnperf.getFirstPaintFrame(); // approximation of Time To First Paint using window.requestAnimationFrame
+surfnperf.getFirstPaintFrame({decimalPlaces:2});  // accurate to 2 decimal places
+```
