@@ -25,6 +25,8 @@ $(window).load(function() {
 });
 ```
 
+For a visualization of what exactly all of Surf-N-Perf's Navigation Timing Page Load Timing Data methods expose, view [this slide from John Riviello's The Truth About Your Web App's Performance presentation](http://www.slideshare.net/JohnRiv/the-truth-about-your-web-apps-performance-51950432/81?src=clipshare). It shows the above 3 methods plus `getNetworkTime` & `getServerTime`.
+
 ### Custom Key/Value Data Store 
 ```js
 // store a custom key/value
